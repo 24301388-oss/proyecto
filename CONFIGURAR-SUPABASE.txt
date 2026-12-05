@@ -4,8 +4,9 @@ SIEU: CONFIGURAR CUENTAS Y BASE DE DATOS
 2. Abre SQL Editor, pega el contenido de supabase-setup.sql y ejecútalo.
    El esquema habilita Realtime para los cajones ocupados.
 3. En Authentication > Users, crea cada cuenta y activa la confirmación automática.
-   El identificador de acceso se forma así: MATRICULA@alumnos.sieu.invalid
-   Ejemplo: 24301388@alumnos.sieu.invalid
+   El identificador de acceso se forma así: MATRICULA@DOMINIO.
+   El dominio se configura en emailDomain dentro de supabase-config.js.
+   Ejemplo actual: 24301388@uttt.edu.mx
    La persona inicia sesión escribiendo solo su matrícula y contraseña.
 4. Copia el UUID de esa cuenta y crea su perfil desde SQL Editor:
 
@@ -13,9 +14,10 @@ SIEU: CONFIGURAR CUENTAS Y BASE DE DATOS
    values ('UUID_DE_LA_CUENTA', '24301388', 'NOMBRE_DE_LA_CARRERA');
 
    Repite los pasos 3 y 4 para cada alumno. La carrera es texto libre; usa
-   el nombre oficial que corresponda. No se publica la matrícula de otros
-   usuarios ni sus placas. Como el correo es un alias que no recibe mensajes,
-   el administrador tendrá que restablecer las contraseñas olvidadas.
+   el nombre oficial que corresponda. El UUID debe pertenecer a la misma
+   cuenta de Authentication. No se publica la matrícula de otros usuarios ni
+   sus placas. Si se usa un dominio que no recibe mensajes, el administrador
+   tendrá que restablecer las contraseñas olvidadas.
 5. En Project Settings > API Keys (o API), copia la Project URL y la clave
    Publishable/anon. Pégalas en supabase-config.js, reemplazando los valores.
    Esa clave pública puede estar en el sitio porque las tablas usan RLS.
